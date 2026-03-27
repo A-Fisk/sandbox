@@ -1,0 +1,71 @@
+services:
+  runsc-installer:
+    image: alpine:3.20
+    volumes:
+      - runsc-runtime-binaries:/install/
+      - type: bind
+        source: ${HOME}/.orbstack/config
+        target: /dockerconfig
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        ARCH=$(uname -m)
+        URL=https://storage.googleapis.com/gvisor/releases/release/latest/$${ARCH}
+        echo "Downloading runsc for architecture: $${ARCH}"
+
+        # Download binaries and checksums
+        wget -q $${URL}/runsc $${URL}/runsc.sha512
+        wget -q $${URL}/containerd-shim-runsc-v1 $${URL}/containerd-shim-runsc-v1.sha512
+
+        # Verify integrity
+        sha512sum -c runsc.sha512
+        sha512sum -c containerd-shim-runsc-v1.sha512
+
+        # Clean up checksum files
+        rm -f *.sha512
+
+        # Make binaries executable
+        chmod a+rx runsc containerd-shim-runsc-v1
+
+        # Install to volume
+        mv runsc containerd-shim-runsc-v1 /install/
+
+        # Update daemon.json with systrap configuration
+        DAEMON_JSON=/dockerconfig/docker.json
+
+        # Create empty config if it doesn't exist
+        if [ ! -f $${DAEMON_JSON} ]; then
+          echo '{}' > $${DAEMON_JSON}
+        fi
+
+        # Use python to safely merge JSON configuration
+        python3 -c "
+import json, sys
+try:
+    with open('$${DAEMON_JSON}') as f:
+        cfg = json.load(f)
+except (FileNotFoundError, json.JSONDecodeError):
+    cfg = {}
+
+# Set up runtimes with systrap platform
+cfg.setdefault('runtimes', {})['runsc'] = {
+    'path': '/var/lib/docker/volumes/runsc-runtime-binaries/_data/runsc',
+    'runtimeArgs': ['--platform=systrap']
+}
+
+# Write back to file
+with open('$${DAEMON_JSON}', 'w') as f:
+    json.dump(cfg, f, indent=2)
+
+print('gVisor runtime configuration added to OrbStack daemon.json')
+print('Runtime path: /var/lib/docker/volumes/runsc-runtime-binaries/_data/runsc')
+print('Platform: systrap (required for VM environments)')
+"
+
+        echo "Installation complete. Run 'orb restart docker' to apply changes."
+
+volumes:
+  runsc-runtime-binaries:
+    name: runsc-runtime-binaries
