@@ -17,7 +17,7 @@ entry points plus documentation close out v1 once the core control loop works.
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Sandbox Foundation** - gVisor runtime installed and validated on Linux and macOS
+- [x] **Phase 1: Sandbox Foundation** - gVisor runtime installed and validated on Linux and macOS (completed 2026-03-27)
 - [ ] **Phase 2: Proxy Interception Core** - mitmproxy on host intercepts all agent HTTPS with cert trust and streaming working
 - [ ] **Phase 3: URL Filtering + Operator Prompt** - Whitelist addon blocks non-whitelisted requests and presents Allow Once / Allow Always / Deny prompt
 - [ ] **Phase 4: Process Identification** - Operator prompt enriched with calling process name via /proc lookup with gVisor fallback
@@ -131,7 +131,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Sandbox Foundation | 0/3 | Not started | - |
+| 1. Sandbox Foundation | 0/3 | Complete    | 2026-03-27 |
 | 2. Proxy Interception Core | 0/3 | Not started | - |
 | 3. URL Filtering + Operator Prompt | 0/3 | Not started | - |
 | 4. Process Identification | 0/2 | Not started | - |
