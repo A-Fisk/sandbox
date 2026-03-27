@@ -41,28 +41,7 @@ services:
         fi
 
         # Use python to safely merge JSON configuration
-        python3 -c "
-import json, sys
-try:
-    with open('$${DAEMON_JSON}') as f:
-        cfg = json.load(f)
-except (FileNotFoundError, json.JSONDecodeError):
-    cfg = {}
-
-# Set up runtimes with systrap platform
-cfg.setdefault('runtimes', {})['runsc'] = {
-    'path': '/var/lib/docker/volumes/runsc-runtime-binaries/_data/runsc',
-    'runtimeArgs': ['--platform=systrap']
-}
-
-# Write back to file
-with open('$${DAEMON_JSON}', 'w') as f:
-    json.dump(cfg, f, indent=2)
-
-print('gVisor runtime configuration added to OrbStack daemon.json')
-print('Runtime path: /var/lib/docker/volumes/runsc-runtime-binaries/_data/runsc')
-print('Platform: systrap (required for VM environments)')
-"
+        python3 -c 'import json; cfg={}; cfg.setdefault("runtimes", {})["runsc"] = {"path": "/var/lib/docker/volumes/runsc-runtime-binaries/_data/runsc", "runtimeArgs": ["--platform=systrap"]}; json.dump(cfg, open("/dockerconfig/docker.json", "w"), indent=2); print("gVisor runtime configuration added")'
 
         echo "Installation complete. Run 'orb restart docker' to apply changes."
 
