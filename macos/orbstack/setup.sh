@@ -28,7 +28,7 @@ if ! command -v orb >/dev/null 2>&1; then
 fi
 
 # Check OrbStack version (require 1.5.0+)
-ORB_VERSION=$(orbctl --version 2>/dev/null | head -n1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || echo "0.0.0")
+ORB_VERSION=$(orbctl version 2>/dev/null | head -n1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || echo "0.0.0")
 if ! python3 -c "
 import sys
 current = [int(x) for x in '$ORB_VERSION'.split('.')]
