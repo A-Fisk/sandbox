@@ -134,16 +134,15 @@ install-linux:
 	@echo "🐧 Installing gVisor on Linux..."
 	@sudo ./scripts/install-gvisor-linux.sh
 
-# Install gVisor on macOS (placeholder - will be implemented in plan 01-02)
+# Install gVisor on macOS via OrbStack
 install-macos:
 	@if [ "$$(uname)" != "Darwin" ]; then \
 		echo "❌ This target is for macOS systems only"; \
 		echo "   For Linux, use: make install-linux"; \
 		exit 1; \
 	fi
-	@echo "🍎 macOS gVisor installation..."
-	@echo "❌ Not yet implemented - will be available in plan 01-02"
-	@exit 1
+	@echo "🍎 Installing gVisor on macOS via OrbStack..."
+	@./macos/orbstack/setup.sh
 
 # Clean up temporary files
 clean:
