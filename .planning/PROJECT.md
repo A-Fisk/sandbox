@@ -12,11 +12,13 @@ An agent that can't exfiltrate data or hit arbitrary endpoints is safe to run on
 
 ### Validated
 
-(None yet — ship to validate)
+### Validated
+
+- ✓ Docker container with gVisor (runsc) runtime for kernel-level isolation — Validated in Phase 1: Sandbox Foundation
+- ✓ Working setup instructions for Linux (native gVisor) and macOS (via OrbStack) — Validated in Phase 1: Sandbox Foundation
 
 ### Active
 
-- [ ] Docker container with gVisor (runsc) runtime for kernel-level isolation
 - [ ] mitmproxy transparent proxy intercepts all HTTP/HTTPS traffic inside the container
 - [ ] YAML/JSON whitelist of allowed URLs/domains — whitelisted requests pass through silently
 - [ ] Interactive CLI prompt for non-whitelisted requests: shows URL + calling process name, offers Allow Once / Allow Always / Deny
@@ -79,4 +81,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-26 after initialization*
+*Last updated: 2026-03-27 after Phase 1 completion*
