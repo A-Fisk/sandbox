@@ -2,7 +2,7 @@
 #
 # Build and validation targets for the gVisor-based agent sandbox.
 
-.PHONY: help verify-runtime test-gvisor install-linux install-macos clean
+.PHONY: help verify-runtime test-gvisor install-linux install-macos clean build smoke-test test-all
 
 # Default target
 help:
@@ -16,8 +16,28 @@ help:
 	@echo "  verify-runtime   - Verify gVisor runtime is available and working"
 	@echo "  test-gvisor      - Run comprehensive gVisor functionality tests"
 	@echo ""
+	@echo "Build & Testing:"
+	@echo "  build           - Build the sandbox base Docker image"
+	@echo "  smoke-test      - Run comprehensive smoke tests (requires gVisor)"
+	@echo "  test-all        - Run all verification and smoke tests"
+	@echo ""
 	@echo "Cleanup:"
 	@echo "  clean           - Remove temporary test files"
+
+# Build the sandbox base Docker image
+build:
+	@echo "🔨 Building sandbox base Docker image..."
+	docker build -t sandbox-base:latest .
+	@echo "✅ Build complete: sandbox-base:latest"
+
+# Run comprehensive smoke tests with dependency chain
+smoke-test: verify-runtime build
+	@echo "🧪 Running comprehensive gVisor smoke tests..."
+	./scripts/smoke-test.sh
+
+# Run all tests in proper order
+test-all: verify-runtime build smoke-test
+	@echo "🎯 All verification and smoke tests completed successfully!"
 
 # Verify that the runsc runtime is available in Docker
 verify-runtime:
