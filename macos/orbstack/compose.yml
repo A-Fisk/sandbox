@@ -11,6 +11,10 @@ services:
       - -c
       - |
         set -e
+
+        # Install required packages
+        apk add --no-cache python3
+
         ARCH=$(uname -m)
         URL=https://storage.googleapis.com/gvisor/releases/release/latest/$${ARCH}
         echo "Downloading runsc for architecture: $${ARCH}"
