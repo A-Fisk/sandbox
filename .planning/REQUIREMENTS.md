@@ -76,6 +76,14 @@
 - **DIST-V2-01**: Published Docker image on Docker Hub / GHCR with pre-baked cert and proxy config
 - **DIST-V2-02**: Homebrew formula or install script for one-command macOS setup
 
+### Kubernetes Deployment
+
+- **K8S-V2-01**: gVisor RuntimeClass configuration for Kubernetes clusters
+- **K8S-V2-02**: Network policies and egress gateway for URL filtering at cluster level
+- **K8S-V2-03**: Mutating admission webhook to inject proxy settings into agent pods
+- **K8S-V2-04**: Custom controller for whitelist management and request review workflow
+- **K8S-V2-05**: Helm chart for deploying the sandbox system on Kubernetes/runAI clusters
+
 ## Out of Scope
 
 | Feature | Reason |
@@ -131,4 +139,4 @@
 
 ---
 *Requirements defined: 2026-03-26*
-*Last updated: 2026-03-26 after initial definition*
+*Last updated: 2026-03-26 after adding Kubernetes v2 requirements*
